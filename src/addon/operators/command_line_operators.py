@@ -228,13 +228,18 @@ def launch_command_universal_os(command_text, script_prefix_string, keep_window_
                     subprocess.run(["gnome-terminal", "--", "/bin/sh", "-c", shlex.quote(script_filepath) + '; exec "${SHELL:-/bin/sh}"'])
                 else:
                     subprocess.run([shlex.quote(script_filepath)])
+            elif shutil.which("konsole") is not None:
+                if launch_in_new_terminal:
+                    subprocess.run(["konsole", "-e", "/bin/sh", "-c", shlex.quote(script_filepath) + '; exec "${SHELL:-/bin/sh}"'])
+                else:
+                    subprocess.run([script_filepath])
             elif shutil.which("xterm") is not None:
                 if launch_in_new_terminal:
                     subprocess.run(["xterm", "-hold", "-e", script_filepath])
                 else:
                     subprocess.run([script_filepath])
             else:
-                errmsg = "This feature requires the GNOME Terminal or XTERM terminal emulator to be"
+                errmsg = "This feature requires the GNOME Terminal, KDE Konsole or XTERM terminal emulator to be"
                 errmsg += " installed and to be accessible on the system path and accessible within Blender. Either install these programs, restart Blender, and try again or use the"
                 errmsg += " Copy Command to Clipboard operator and paste into a terminal program of your choice."
                 bpy.ops.flip_fluid_operators.display_error(
